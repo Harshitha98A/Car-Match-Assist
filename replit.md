@@ -2,7 +2,15 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript. Each package manages its own dependencies. Also includes a Python Streamlit web application (Car Matching Assistant) at the root level.
+
+## Car Matching Assistant (Streamlit App)
+
+- **File**: `app.py` — main Streamlit application
+- **Config**: `.streamlit/config.toml` — server config (port 5000)
+- **Stack**: Python 3.11, Streamlit, Pandas, Plotly
+- **Workflow**: "Start application" — `streamlit run app.py --server.port 5000`
+- **Features**: 4-step user journey (landing, quiz, scoring, results), 20 mock cars dataset, weighted scoring algorithm, Top 3 results with Match Score gauges and bar chart
 
 ## Stack
 
