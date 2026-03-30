@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Car Assist"
+version = "1.0.0"
+id = "artifacts/car-assist"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21516
+
+[services.development]
+run = "pnpm --filter @workspace/car-assist run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/car-assist", "run", "build" ]
+publicDir = "artifacts/car-assist/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21516"
+BASE_PATH = "/"
